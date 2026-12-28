@@ -978,6 +978,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1059350c31917a44eb16b33b02519eb6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Marble
+  health: 70
+  maxHealth: 100
+  regenRate: 1
+  damage: 0
   speedAcceleration: 1.1
   angleAcceleration: 1.1
 --- !u!1 &2079904465

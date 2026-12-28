@@ -7,9 +7,17 @@ public class Marble : MonoBehaviour
 {
     Rigidbody2D rb;
 
+    [Header("Marble settings")]
+    [SerializeField] float health;
+    [SerializeField] float maxHealth;
+    [SerializeField] float regenRate;
+    [SerializeField] float damage;
+
     [Header("Settings")]
     [SerializeField] float speedAcceleration;
     [SerializeField] float angleAcceleration;
+
+    float clocker;
 
     void Start()
     {
@@ -21,6 +29,25 @@ public class Marble : MonoBehaviour
     {
         rb.linearVelocity += rb.linearVelocity.normalized * speedAcceleration * Time.deltaTime;
         rb.angularVelocity += math.sign(rb.angularVelocity) * angleAcceleration * Time.deltaTime;
+
+        if (health <= 0)
+        {
+            Die();
+        }
+
+        clocker += Time.deltaTime;
+        if (clocker >= 1)
+        {
+            if (health <= maxHealth)
+            {
+                health += regenRate;
+                clocker = 0;
+            }
+        }
     }
 
+    void Die()
+    {
+        Destroy(gameObject);
+    }
 }
