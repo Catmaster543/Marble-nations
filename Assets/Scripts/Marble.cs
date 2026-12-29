@@ -6,12 +6,16 @@ using Random = UnityEngine.Random;
 public class Marble : MonoBehaviour
 {
     Rigidbody2D rb;
+    SpriteRenderer spriteRenderer;
 
     [Header("Marble settings")]
     [SerializeField] float health;
     [SerializeField] float maxHealth;
     [SerializeField] float regenRate;
     public float damage;
+
+    [Header("Live references")]
+    public Army army;
 
     [Header("Settings")]
     public Color color;
@@ -24,7 +28,8 @@ public class Marble : MonoBehaviour
     {
         rb = GetComponent<Rigidbody2D>();
         rb.linearVelocity = new Vector2(Random.Range(-3f, 3f), Random.Range(-3f, 3f));
-        GetComponent<SpriteRenderer>().color = color;
+        spriteRenderer = GetComponent<SpriteRenderer>();
+        spriteRenderer.color = color;
     }
 
     void Update()
@@ -40,16 +45,19 @@ public class Marble : MonoBehaviour
         clocker += Time.deltaTime;
         if (clocker >= 1)
         {
-            if (health <= maxHealth)
+            if (health < maxHealth)
             {
                 health += regenRate;
                 clocker = 0;
             }
         }
+
+        spriteRenderer.color = Color.Lerp(Color.black, color, 0.25f + 0.75f * health / maxHealth);
     }
 
     public void TakeDamage(float damage)
     {
+        Debug.Log($"Taking damage! {gameObject.name}");
         health -= damage;
     }
 

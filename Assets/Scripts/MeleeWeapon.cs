@@ -3,10 +3,11 @@ using UnityEngine;
 public class MeleeWeapon : MonoBehaviour
 {
     public float damage;
+    Marble marble;
 
     void Start()
     {
-        
+        marble = transform.parent.GetComponent<Marble>();
     }
 
     void Update()
@@ -16,10 +17,13 @@ public class MeleeWeapon : MonoBehaviour
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
-        if (collision.collider.tag == "Marble")
+        if (collision.collider.tag == "Marble" && collision.collider != marble.gameObject)
         {
-            Marble marble = collision.collider.GetComponent<Marble>();
-            marble.TakeDamage(damage);
+            if (collision.collider.GetComponent<Marble>().army != marble.army)
+            {
+                Marble marble = collision.collider.GetComponent<Marble>();
+                marble.TakeDamage(damage);
+            }
         }
     }
 }

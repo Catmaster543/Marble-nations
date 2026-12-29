@@ -29,6 +29,7 @@ public class Army : MonoBehaviour
             instObj.SetActive(false);
             Marble instMarble = instObj.GetComponent<Marble>();
             instMarble.color = armyColor;
+            instMarble.army = this;
             marbles.Add(instMarble);
         }
     }
