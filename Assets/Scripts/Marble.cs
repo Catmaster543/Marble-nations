@@ -14,6 +14,7 @@ public class Marble : MonoBehaviour
     [SerializeField] float damage;
 
     [Header("Settings")]
+    public Color color;
     [SerializeField] float speedAcceleration;
     [SerializeField] float angleAcceleration;
 
@@ -23,6 +24,7 @@ public class Marble : MonoBehaviour
     {
         rb = GetComponent<Rigidbody2D>();
         rb.linearVelocity = new Vector2(Random.Range(-3f, 3f), Random.Range(-3f, 3f));
+        GetComponent<SpriteRenderer>().color = color;
     }
 
     void Update()

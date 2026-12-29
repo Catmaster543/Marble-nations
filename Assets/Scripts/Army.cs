@@ -1,0 +1,65 @@
+using System.Collections.Generic;
+using UnityEngine;
+
+public class Army : MonoBehaviour
+{
+    public Rigidbody2D rb;
+
+    [Header("Scene references")]
+    [SerializeField] GameManager gameManager;
+
+    [Header("Live references")]
+    public List<Marble> marbles = new List<Marble>();
+
+    public bool inBattle = false;
+
+    [Header("Settings")]
+    public Color armyColor;
+    [SerializeField] List<GameObject> defaultArmy = new List<GameObject>();
+
+    void Start()
+    {
+        gameManager = GameObject.FindGameObjectWithTag("GameManager").GetComponent<GameManager>();
+        rb = GetComponent<Rigidbody2D>();
+        rb.linearVelocity = new Vector2((Random.value - 0.5f), (Random.value - 0.5f)).normalized * 3;
+
+        foreach (GameObject obj in defaultArmy)
+        {
+            GameObject instObj = Instantiate(obj, transform);
+            instObj.SetActive(false);
+            Marble instMarble = instObj.GetComponent<Marble>();
+            instMarble.color = armyColor;
+            marbles.Add(instMarble);
+        }
+    }
+
+    void Update()
+    {
+        
+    }
+
+    public void OnCollisionEnter2D(Collision2D collision)
+    {
+        if (collision.collider.gameObject.tag == "Army" && !inBattle)
+        {
+            gameManager.StartBattle(this, collision.collider.gameObject.GetComponent<Army>());
+        }
+    }
+
+    public void SpawnArmy(GameObject spawnArea)
+    {
+        foreach (Marble marble in marbles)
+        {
+            marble.gameObject.SetActive(true);
+            marble.transform.position = spawnArea.transform.position;
+        }
+    }
+
+    public void DeSpawnArmy()
+    {
+        foreach (Marble marble in marbles)
+        {
+            marble.gameObject.SetActive(false);
+        }
+    }
+}
