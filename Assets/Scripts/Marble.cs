@@ -11,7 +11,7 @@ public class Marble : MonoBehaviour
     [SerializeField] float health;
     [SerializeField] float maxHealth;
     [SerializeField] float regenRate;
-    [SerializeField] float damage;
+    public float damage;
 
     [Header("Settings")]
     public Color color;
@@ -46,6 +46,11 @@ public class Marble : MonoBehaviour
                 clocker = 0;
             }
         }
+    }
+
+    public void TakeDamage(float damage)
+    {
+        health -= damage;
     }
 
     void Die()
