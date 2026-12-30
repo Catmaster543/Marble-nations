@@ -8,6 +8,7 @@ public class MeleeWeapon : MonoBehaviour
     void Start()
     {
         marble = transform.parent.GetComponent<Marble>();
+        UpdateDamage();
     }
 
     void Update()
@@ -21,9 +22,15 @@ public class MeleeWeapon : MonoBehaviour
         {
             if (collision.collider.GetComponent<Marble>().army != marble.army)
             {
+                UpdateDamage();
                 Marble marble = collision.collider.GetComponent<Marble>();
-                marble.TakeDamage(damage);
+                marble.TakeDamage(damage, this.marble);
             }
         }
+    }
+
+    void UpdateDamage()
+    {
+        damage = marble.damage;
     }
 }

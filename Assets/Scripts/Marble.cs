@@ -1,4 +1,6 @@
 using System;
+using System.Xml.XPath;
+using TMPro;
 using Unity.Mathematics;
 using UnityEngine;
 using Random = UnityEngine.Random;
@@ -8,11 +10,17 @@ public class Marble : MonoBehaviour
     Rigidbody2D rb;
     SpriteRenderer spriteRenderer;
 
-    [Header("Marble settings")]
+    [Header("References")]
+    [SerializeField] TextMeshProUGUI levelText;
+
+    [Header("Marble")]
     [SerializeField] float health;
     [SerializeField] float maxHealth;
     [SerializeField] float regenRate;
     public float damage;
+    public float xp;
+    public float xpNeeded;
+    public int level;
 
     [Header("Live references")]
     public Army army;
@@ -30,17 +38,13 @@ public class Marble : MonoBehaviour
         rb.linearVelocity = new Vector2(Random.Range(-3f, 3f), Random.Range(-3f, 3f));
         spriteRenderer = GetComponent<SpriteRenderer>();
         spriteRenderer.color = color;
+        levelText.gameObject.SetActive(false);
     }
 
     void Update()
     {
         rb.linearVelocity += rb.linearVelocity.normalized * speedAcceleration * Time.deltaTime;
         rb.angularVelocity += math.sign(rb.angularVelocity) * angleAcceleration * Time.deltaTime;
-
-        if (health <= 0)
-        {
-            Die();
-        }
 
         clocker += Time.deltaTime;
         if (clocker >= 1)
@@ -53,12 +57,36 @@ public class Marble : MonoBehaviour
         }
 
         spriteRenderer.color = Color.Lerp(Color.black, color, 0.25f + 0.75f * health / maxHealth);
+
+        if (xp >= xpNeeded)
+        {
+            LevelUp();
+            if (level == 1)
+            {
+                levelText.gameObject.SetActive(true);
+            }
+        }
     }
 
-    public void TakeDamage(float damage)
+    public void TakeDamage(float damage, Marble marble)
     {
-        Debug.Log($"Taking damage! {gameObject.name}");
         health -= damage;
+        if (health <= 0)
+        {
+            marble.xp += 10 + (10 * 1.2f * level);
+            Die();
+        }
+    }
+    
+    void LevelUp()
+    {
+        xp -= xpNeeded;
+        xpNeeded *= 1.5f;
+        level++;
+        maxHealth *= 1.2f;
+        health = maxHealth;
+        damage *= 1.2f;
+        levelText.text = level.ToString();
     }
 
     void Die()
