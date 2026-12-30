@@ -1,9 +1,13 @@
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 
 public class Army : MonoBehaviour
 {
     public Rigidbody2D rb;
+
+    [Header("References")]
+    [SerializeField] TextMeshProUGUI countText;
 
     [Header("Scene references")]
     [SerializeField] GameManager gameManager;
@@ -16,7 +20,7 @@ public class Army : MonoBehaviour
     [Header("Settings")]
     public Color armyColor;
     [SerializeField] List<GameObject> defaultArmy = new List<GameObject>();
-
+    
     void Start()
     {
         gameManager = GameObject.FindGameObjectWithTag("GameManager").GetComponent<GameManager>();
@@ -33,10 +37,10 @@ public class Army : MonoBehaviour
             marbles.Add(instMarble);
         }
     }
-
+    
     void Update()
     {
-        
+        countText.text = marbles.Count.ToString();
     }
 
     public void OnCollisionEnter2D(Collision2D collision)

@@ -63,6 +63,7 @@ public class Marble : MonoBehaviour
 
     void Die()
     {
+        army.marbles.Remove(this);
         Destroy(gameObject);
     }
 }
