@@ -80,6 +80,10 @@ public class Marble : MonoBehaviour
     
     void LevelUp()
     {
+        if (level % 3 == 0)
+        {
+            regenRate *= 1.35f;
+        }
         xp -= xpNeeded;
         xpNeeded *= 1.5f;
         level++;
