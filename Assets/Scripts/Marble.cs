@@ -86,6 +86,8 @@ public class Marble : MonoBehaviour
         maxHealth *= 1.2f;
         health = maxHealth;
         damage *= 1.2f;
+        speedAcceleration *= 1.1f;
+        angleAcceleration *= 1.1f;
         levelText.text = level.ToString();
     }
 

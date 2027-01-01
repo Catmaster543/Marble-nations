@@ -20,6 +20,8 @@ public class Army : MonoBehaviour
     [Header("Settings")]
     public Color armyColor;
     [SerializeField] List<GameObject> defaultArmy = new List<GameObject>();
+
+    Vector2 lastVelocity;
     
     void Start()
     {
@@ -41,6 +43,19 @@ public class Army : MonoBehaviour
     void Update()
     {
         countText.text = marbles.Count.ToString();
+    }
+
+    public void WakeUpAndMove()
+    {
+        rb.WakeUp();
+        rb.linearVelocity = lastVelocity;
+        rb.angularVelocity = 0;
+    }
+
+    public void SleepNSave()
+    {
+        lastVelocity = rb.linearVelocity;
+        rb.Sleep();
     }
 
     public void OnCollisionEnter2D(Collision2D collision)
