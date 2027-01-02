@@ -3,11 +3,12 @@ using System.Xml.XPath;
 using TMPro;
 using Unity.Mathematics;
 using UnityEngine;
+using static UnityEngine.Rendering.DebugUI;
 using Random = UnityEngine.Random;
 
 public class Marble : MonoBehaviour
 {
-    Rigidbody2D rb;
+    public Rigidbody2D rb;
     SpriteRenderer spriteRenderer;
 
     [Header("References")]
@@ -76,6 +77,13 @@ public class Marble : MonoBehaviour
             marble.xp += 10 + (10 * 1.2f * level);
             Die();
         }
+    }
+
+    public void Spawn()
+    {
+        gameObject.SetActive(true);
+        rb = GetComponent<Rigidbody2D>();
+        rb.linearVelocity = new Vector2(Random.Range(-3f, 3f), Random.Range(-3f, 3f));
     }
     
     void LevelUp()

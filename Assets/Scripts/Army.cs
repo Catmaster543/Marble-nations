@@ -7,17 +7,18 @@ public class Army : MonoBehaviour
     public Rigidbody2D rb;
 
     [Header("References")]
-    [SerializeField] TextMeshProUGUI countText;
+    [SerializeField] public TextMeshProUGUI countText;
 
     [Header("Scene references")]
     [SerializeField] GameManager gameManager;
 
     [Header("Live references")]
     public List<Marble> marbles = new List<Marble>();
-
     public bool inBattle = false;
+    public bool townArmy = false;
 
     [Header("Settings")]
+    public Team team;
     public Color armyColor;
     [SerializeField] List<GameObject> defaultArmy = new List<GameObject>();
 
@@ -28,6 +29,14 @@ public class Army : MonoBehaviour
         gameManager = GameObject.FindGameObjectWithTag("GameManager").GetComponent<GameManager>();
         rb = GetComponent<Rigidbody2D>();
         rb.linearVelocity = new Vector2((Random.value - 0.5f), (Random.value - 0.5f)).normalized * 3;
+
+        if (team == null)
+        {
+            Debug.LogError($"Team of {name} is not set!");
+        }
+
+        armyColor = team.color;
+        GetComponent<SpriteRenderer>().color = armyColor;
 
         foreach (GameObject obj in defaultArmy)
         {
@@ -70,8 +79,8 @@ public class Army : MonoBehaviour
     {
         foreach (Marble marble in marbles)
         {
-            marble.gameObject.SetActive(true);
             marble.transform.position = spawnArea.transform.position;
+            marble.Spawn();
         }
     }
 

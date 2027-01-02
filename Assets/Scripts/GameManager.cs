@@ -6,17 +6,31 @@ public class GameManager : MonoBehaviour
     [Header("Scene references")]
     public Camera mainCamera;
     public Arena[] arenas;
-    public GameObject[] armiesObjs;
+    public List<GameObject> armiesObjs = new();
+    List<Town> towns = new();
 
     bool checkArmyCounts = false;
     Army army1;
     Army army2;
 
     Arena selectedArena;
+
+    Town battleTown;
     void Start()
     {
         mainCamera = Camera.main;
-        armiesObjs = GameObject.FindGameObjectsWithTag("Army");
+
+        GameObject[] armiesF = GameObject.FindGameObjectsWithTag("Army");
+        foreach (GameObject obj in armiesF)
+        {
+            armiesObjs.Add(obj);
+        }
+
+        GameObject[] townsF = GameObject.FindGameObjectsWithTag("Town");
+        foreach (GameObject obj in townsF)
+        {
+            towns.Add(obj.GetComponent<Town>());
+        }
     }
 
     void Update()
@@ -26,24 +40,15 @@ public class GameManager : MonoBehaviour
             if (army1.marbles.Count == 0 || army2.marbles.Count == 0)
             {
                 checkArmyCounts = false;
-                if (army1.marbles.Count == 0)
-                {
-                    Destroy(army1.gameObject);
-                    army1 = null;
-                }
-                else if (army2.marbles.Count == 0)
-                {
-                    Destroy(army2.gameObject);
-                    army2 = null;
-                }
                 EndBattle();
             }
         }
     }
 
-    public void StartBattle(Army army1, Army army2)
+    public void StartBattle(Army army1, Army army2, Town town = null)
     {
         Debug.Log("Starting battle");
+        battleTown = town;
         int rng = Random.Range(0, arenas.Length);
         arenas[rng].UseArena();
         selectedArena = arenas[rng];
@@ -60,6 +65,11 @@ public class GameManager : MonoBehaviour
         army1.SpawnArmy(arenas[rng].spawnArea1);
         army2.SpawnArmy(arenas[rng].spawnArea2);
 
+        foreach (Town lTown in towns)
+        {
+            lTown.pauseSpawning = true;
+        }
+
         checkArmyCounts = true;
         this.army1 = army1;
         this.army2 = army2;
@@ -67,16 +77,34 @@ public class GameManager : MonoBehaviour
 
     public void EndBattle()
     {
-        Debug.Log("Ending battle");
-        if (army1 != null)
+        Debug.Log("Ending battle!");
+        if (army2.marbles.Count == 0)
         {
             army1.inBattle = false;
             army1.DeSpawnArmy();
+            if (army2.townArmy)
+            {
+                army2.gameObject.GetComponent<Town>().ChangeTeam(army1.team);
+            }
+            else
+            {
+                armiesObjs.Remove(army2.gameObject);
+                Destroy(army2.gameObject);
+            }
         }
-        if (army2 != null)
+        if (army1.marbles.Count == 0)
         {
             army2.inBattle = false;
             army2.DeSpawnArmy();
+            if (army1.townArmy)
+            {
+                army1.gameObject.GetComponent<Town>().ChangeTeam(army2.team);
+            }
+            else
+            {
+                armiesObjs.Remove(army1.gameObject);
+                Destroy(army1.gameObject);
+            }
         }
         selectedArena.arenaCamera.gameObject.SetActive(false);
         mainCamera.gameObject.SetActive(true);
@@ -88,6 +116,11 @@ public class GameManager : MonoBehaviour
                 Army army = obj.GetComponent<Army>();
                 army.WakeUpAndMove();
             }
+        }
+
+        foreach (Town town in towns)
+        {
+            town.pauseSpawning = false;
         }
     }
 }
