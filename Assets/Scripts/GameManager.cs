@@ -77,13 +77,15 @@ public class GameManager : MonoBehaviour
 
     public void EndBattle()
     {
-        Debug.Log("Ending battle!");
+        Debug.Log($"Ending battle!, army1 marbles: {army1.marbles.Count}, army2 marbles: {army2.marbles.Count}");
         if (army2.marbles.Count == 0)
         {
+            Debug.Log($"Disabling army 2: {army2.name}");
             army1.inBattle = false;
             army1.DeSpawnArmy();
             if (army2.townArmy)
             {
+                army2.inBattle = false;
                 army2.gameObject.GetComponent<Town>().ChangeTeam(army1.team);
             }
             else
@@ -94,10 +96,12 @@ public class GameManager : MonoBehaviour
         }
         if (army1.marbles.Count == 0)
         {
+            Debug.Log($"Disabling army 1: {army1.name}");
             army2.inBattle = false;
             army2.DeSpawnArmy();
             if (army1.townArmy)
             {
+                army1.inBattle = false;
                 army1.gameObject.GetComponent<Town>().ChangeTeam(army2.team);
             }
             else

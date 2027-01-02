@@ -69,7 +69,7 @@ public class Army : MonoBehaviour
 
     public void OnCollisionEnter2D(Collision2D collision)
     {
-        if (collision.collider.gameObject.tag == "Army" && !inBattle)
+        if (collision.collider.gameObject.tag == "Army" && !inBattle && !townArmy)
         {
             gameManager.StartBattle(this, collision.collider.gameObject.GetComponent<Army>());
         }

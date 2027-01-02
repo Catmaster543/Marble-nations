@@ -57,7 +57,8 @@ public class Town : MonoBehaviour
         if (collision.collider.tag == "Army")
         {
             Army collidingArmy = collision.collider.GetComponent<Army>();
-            if (collidingArmy.team.color == team.color)
+            Debug.Log($"Colliding army team: {collidingArmy.team}, town's team: {team}");
+            if (collidingArmy.team == team)
             {
                 int countToTransfer = (int)math.round(army.marbles.Count / 2);
                 if (countToTransfer > 1)
