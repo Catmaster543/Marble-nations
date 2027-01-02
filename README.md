@@ -3,7 +3,7 @@
 A simple "simulation" of a kind? Or maybe better said a game of life in its way? Well I am not all that sure what exactly you can specify this as, though I'd lean towards the simulation. </p>
 This project is a remake of my old attempt to try and practice List, instances and collisions in Unity, since I tend to mess up often there. </p>
 Inspired by [Lost marbles](https://www.youtube.com/@lostmarbles2d)'s Marble kingdoms series, shoutout for the inspo!
-You can **download it and try it out here (for windows)**: -- </p>
+You can **download it and try it out [here](https://github.com/Catmaster543/Marble-nations/releases/tag/v0.1) (for windows)**. </p>
 It's likely that you just opened the simulation and you're like: *what the hell am I looking at??* </p>
 Well for you to understand better, I highly reccomend to read through the features, it starts to make sense afterwards (I hope)
 
