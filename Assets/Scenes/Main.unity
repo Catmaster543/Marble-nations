@@ -284,6 +284,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2237905007889150578, guid: 05ac303d6cd2fb445b486cef5d0c990e, type: 3}
+      propertyPath: m_Material
+      value: 
+      objectReference: {fileID: 6200000, guid: ae2ca86a04d8e374f8936340f0d0b1e6, type: 2}
     - target: {fileID: 3004349850358846030, guid: 05ac303d6cd2fb445b486cef5d0c990e, type: 3}
       propertyPath: team
       value: 
@@ -376,6 +380,10 @@ PrefabInstance:
       propertyPath: m_Color.r
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 8664628165221053969, guid: 05ac303d6cd2fb445b486cef5d0c990e, type: 3}
+      propertyPath: m_Material
+      value: 
+      objectReference: {fileID: 6200000, guid: ae2ca86a04d8e374f8936340f0d0b1e6, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -549,6 +557,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2237905007889150578, guid: 05ac303d6cd2fb445b486cef5d0c990e, type: 3}
+      propertyPath: m_Material
+      value: 
+      objectReference: {fileID: 6200000, guid: ae2ca86a04d8e374f8936340f0d0b1e6, type: 2}
     - target: {fileID: 3004349850358846030, guid: 05ac303d6cd2fb445b486cef5d0c990e, type: 3}
       propertyPath: team
       value: 
@@ -637,6 +649,10 @@ PrefabInstance:
       propertyPath: m_Color.r
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 8664628165221053969, guid: 05ac303d6cd2fb445b486cef5d0c990e, type: 3}
+      propertyPath: m_Material
+      value: 
+      objectReference: {fileID: 6200000, guid: ae2ca86a04d8e374f8936340f0d0b1e6, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1903,6 +1919,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2237905007889150578, guid: 05ac303d6cd2fb445b486cef5d0c990e, type: 3}
+      propertyPath: m_Material
+      value: 
+      objectReference: {fileID: 6200000, guid: ae2ca86a04d8e374f8936340f0d0b1e6, type: 2}
     - target: {fileID: 3004349850358846030, guid: 05ac303d6cd2fb445b486cef5d0c990e, type: 3}
       propertyPath: team
       value: 
@@ -1983,6 +2003,10 @@ PrefabInstance:
       propertyPath: m_Color.g
       value: 0.03058815
       objectReference: {fileID: 0}
+    - target: {fileID: 8664628165221053969, guid: 05ac303d6cd2fb445b486cef5d0c990e, type: 3}
+      propertyPath: m_Material
+      value: 
+      objectReference: {fileID: 6200000, guid: ae2ca86a04d8e374f8936340f0d0b1e6, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -3118,6 +3142,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2399594750179843127, guid: 16bd6b5217693f54fbce32deb482ae5d, type: 3}
+      propertyPath: m_Material
+      value: 
+      objectReference: {fileID: 6200000, guid: ae2ca86a04d8e374f8936340f0d0b1e6, type: 2}
     - target: {fileID: 2439541101296234152, guid: 16bd6b5217693f54fbce32deb482ae5d, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -3166,6 +3194,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Town
       objectReference: {fileID: 0}
+    - target: {fileID: 7896293864837190613, guid: 16bd6b5217693f54fbce32deb482ae5d, type: 3}
+      propertyPath: m_Material
+      value: 
+      objectReference: {fileID: 6200000, guid: ae2ca86a04d8e374f8936340f0d0b1e6, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -3240,6 +3272,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2237905007889150578, guid: 05ac303d6cd2fb445b486cef5d0c990e, type: 3}
+      propertyPath: m_Material
+      value: 
+      objectReference: {fileID: 6200000, guid: ae2ca86a04d8e374f8936340f0d0b1e6, type: 2}
     - target: {fileID: 3004349850358846030, guid: 05ac303d6cd2fb445b486cef5d0c990e, type: 3}
       propertyPath: team
       value: 
@@ -3304,6 +3340,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Test Army
       objectReference: {fileID: 0}
+    - target: {fileID: 8664628165221053969, guid: 05ac303d6cd2fb445b486cef5d0c990e, type: 3}
+      propertyPath: m_Material
+      value: 
+      objectReference: {fileID: 6200000, guid: ae2ca86a04d8e374f8936340f0d0b1e6, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

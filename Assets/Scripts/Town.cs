@@ -60,18 +60,15 @@ public class Town : MonoBehaviour
             Debug.Log($"Colliding army team: {collidingArmy.team}, town's team: {team}");
             if (collidingArmy.team == team)
             {
-                int countToTransfer = (int)math.round(army.marbles.Count / 2);
-                if (countToTransfer > 1)
+                int count = army.marbles.Count / 2;
+                for (int i = 0; i < count; i++)
                 {
-                    foreach (Marble marble in army.marbles)
-                    {
-                        if (countToTransfer > 0)
-                        {
-                            countToTransfer--;
-                            collidingArmy.marbles.Add(marble);
-                            army.marbles.Remove(marble);
-                        }
-                    }
+                    int last = army.marbles.Count - 1;
+                    Marble marble = army.marbles[last];
+                    army.marbles.RemoveAt(last);
+
+                    marble.army = collidingArmy;
+                    collidingArmy.marbles.Add(marble);
                 }
             }
             else if (army.marbles.Count > 3)
@@ -80,7 +77,7 @@ public class Town : MonoBehaviour
             }
             else
             {
-                team = collidingArmy.team;
+                ChangeTeam(collidingArmy.team);
             }
         }
     }
@@ -90,5 +87,6 @@ public class Town : MonoBehaviour
         this.team = team;
         army.armyColor = team.color;
         army.team = team;
+        GetComponent<SpriteRenderer>().color = team.color;
     }
 }
