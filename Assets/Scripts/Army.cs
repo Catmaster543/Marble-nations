@@ -28,7 +28,7 @@ public class Army : MonoBehaviour
     {
         gameManager = GameObject.FindGameObjectWithTag("GameManager").GetComponent<GameManager>();
         rb = GetComponent<Rigidbody2D>();
-        rb.linearVelocity = new Vector2((Random.value - 0.5f), (Random.value - 0.5f)).normalized * 3;
+        rb.linearVelocity = new Vector2((Random.value - 0.5f), (Random.value - 0.5f)).normalized * 1.5f;
 
         if (team == null)
         {
